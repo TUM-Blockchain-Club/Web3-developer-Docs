@@ -7,7 +7,10 @@ overrides:
   'es-toolkit@1': ^1.53.1
   'minimatch@11': ^11.0.25
   "@xmldom/xmldom": "0.9.12"
-  "mermaid>katex": "0.18.2"
+  # nextra 4.6.1 (latest) still pins these ranges. ts-morph only calls minimatch(path, pattern),
+  # and katex is only used through renderToString, so both work with the patched majors.
+  "@ts-morph/common>minimatch": "^11.0.25"
+  katex: "0.18.2"
 
 patchedDependencies:
   nextra-theme-docs@4.6.1: patches/nextra-theme-docs@4.6.1.patch
